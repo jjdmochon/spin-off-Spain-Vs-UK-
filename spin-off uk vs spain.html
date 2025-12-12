@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Odisea del Spinoff: UK vs España</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',    // Deep Navy
+                            primary: '#1e3a8a', // Scientific Blue
+                            accent: '#3b82f6',  // Electric Blue
+                            light: '#eff6ff',   // Ice Blue
+                            surface: '#ffffff',
+                            danger: '#ef4444',
+                            success: '#10b981'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Chart Container Styling - MANDATORY */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        /* Custom Utilities */
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* No SVG Used - Using Unicode & CSS Shapes */
+        .css-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+        }
+
+        /* Full width layout */
+        .full-width-container {
+            max-width: 100%;
+            width: 100%;
+        }
+
+        /* Print & display - prevent breaks */
+        section,
+        .chart-container,
+        footer {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        @media print {
+            body {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+
+    <!-- 
+    PALETTE SELECTION: Brilliant Blues
+    - Primary: #1e3a8a (Scientific Blue)
+    - Accent: #3b82f6 (Electric Blue)
+    - Background: #eff6ff (Ice Blue)
+    -->
+
+    <!-- 
+    SOURCE MATERIAL ANALYSIS & PLAN:
+    1. Introduction: Title & Hook ("Code Postal").
+    2. Section 1 (Origin): Equity Comparison. Goal: Compare. Viz: Pie Charts (Chart.js).
+       - Justification: Best for showing part-to-whole composition of company ownership.
+    3. Section 2 (Rules): Role Conflict. Goal: Relationships/Process. Viz: Styled HTML Cards.
+       - Justification: Complex qualitative logic better suited for structured layout than charts.
+    4. Section 3 (Engine): Overheads vs Support. Goal: Compare/Relationships. Viz: Bar Chart (Chart.js).
+       - Justification: Quantitative comparison of % costs vs qualitative support levels.
+    5. Section 4 (Talent): CEO Designate. Goal: Inform. Viz: Icon/Text Cards.
+    6. Conclusion: Success Story (Nuvectis).
+    
+    NO SVG USED. NO MERMAID USED.
+    -->
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- HERO SECTION -->
+    <header class="bg-brand-primary text-white py-16 px-4 md:px-8 lg:px-16 mb-12">
+        <div class="max-w-full mx-auto text-center">
+            <h1 class="font-serif text-4xl md:text-6xl font-bold mb-6 tracking-tight">Dos Caminos, Un Objetivo</h1>
+            <p class="text-xl md:text-2xl text-blue-200 font-light max-w-3xl mx-auto mb-8">
+                "La ciencia es universal, pero convertirla en empresa depende del dónde empiezas."
+            </p>
+            <div
+                class="inline-block bg-brand-accent px-6 py-2 rounded-full text-sm font-semibold tracking-wide uppercase shadow-lg">
+                UK vs España
+            </div>
+            <p class="mt-4 text-sm opacity-80">Por Juan José Díaz-Mochón (Co-fundador Destina Genomics Ltd., Co-fundador
+                Destina Genomica SL.Crystalgel SL, CRISPNA SL)</p>
+        </div>
+    </header>
+
+    <main class="w-full px-4 md:px-8 lg:px-16 pb-20 space-y-24">
+
+        <!-- SECTION 1: THE FOUNDATION TRAP -->
+        <section>
+            <div class="mb-8 border-l-4 border-brand-accent pl-6">
+                <h2 class="text-3xl font-bold text-brand-dark mb-4">1. El Origen: La Paradoja de la Fundación</h2>
+                <p class="text-lg text-slate-600 leading-relaxed max-w-4xl">
+                    La barrera más crítica aparece el día uno. Mientras en el Reino Unido el inventor mantiene la
+                    propiedad, en España la <strong>"Ley de Incompatibilidades"</strong> impone un techo de cristal del
+                    10%. Esto obliga a diluirse masivamente desde el inicio para poder constituir la sociedad.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- CHART: Equity Breakdown Spain -->
+                <div class="bg-white p-6 rounded-xl card-shadow border-t-4 border-brand-danger">
+                    <h3 class="text-xl font-bold text-center mb-2 text-brand-dark">España: 10%</h3>
+                    <p class="text-sm text-center text-slate-500 mb-4">Propiedad inicial del Investigador vs. Externos
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="chartSpainEquity"></canvas>
+                    </div>
+                    <div class="mt-4 bg-red-50 p-4 rounded-lg text-sm text-red-800 border border-red-100">
+                        <strong>Consecuencia:</strong> Necesidad de ceder el 70-90% inmediatamente. En la Ronda 2, el
+                        fundador es irrelevante.
+                    </div>
+                </div>
+
+                <!-- CHART: Equity Breakdown UK -->
+                <div class="bg-white p-6 rounded-xl card-shadow border-t-4 border-brand-success">
+                    <h3 class="text-xl font-bold text-center mb-2 text-brand-dark">UK: Sin límite </h3>
+                    <p class="text-sm text-center text-slate-500 mb-4">Propiedad inicial del Investigador vs.
+                        Universidad</p>
+                    <div class="chart-container">
+                        <canvas id="chartUKEquity"></canvas>
+                    </div>
+                    <div class="mt-4 bg-blue-50 p-4 rounded-lg text-sm text-blue-800 border border-blue-100">
+                        <strong>Ventaja:</strong> El fundador retiene el control y la motivación. La Universidad entra
+                        como socio (Equity + Royalties).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ROLES & CONFLICTS -->
+        <section class="bg-brand-light -mx-4 px-4 py-16 md:rounded-3xl">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-10 text-center max-w-3xl mx-auto">
+                    <h2 class="text-3xl font-bold text-brand-dark mb-4">2. Las Reglas del Juego: Conflicto vs.
+                        Alineación</h2>
+                    <p class="text-lg text-slate-600">
+                        ¿Puede un investigador ser juez y parte? La estructura legal define la confianza del inversor.
+                        La claridad de roles en el Reino Unido ("Waving Rights") contrasta con la ambigüedad permitida
+                        en España.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Spain Card -->
+                    <div class="bg-white p-8 rounded-2xl shadow-md relative overflow-hidden">
+                        <div
+                            class="absolute top-0 right-0 bg-gray-200 text-gray-600 text-xs font-bold px-3 py-1 rounded-bl-lg">
+                            MODELO ESPAÑOL</div>
+                        <div class="text-5xl mb-6 text-center">⚖️❓</div>
+                        <h3 class="text-2xl font-bold text-brand-dark mb-4 text-center">El Dilema del Doble Hat</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="mr-3 text-brand-danger font-bold text-xl">×</span>
+                                <span class="text-slate-600"><strong>Doble Rol:</strong> Se permite ser Investigador
+                                    (funcionario) y Accionista a la vez.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="mr-3 text-brand-danger font-bold text-xl">×</span>
+                                <span class="text-slate-600"><strong>Conflicto de Interés:</strong> Inversores
+                                    desconfían al ver al fundador "en las dos mesas".</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="mr-3 text-brand-danger font-bold text-xl">×</span>
+                                <span class="text-slate-600"><strong>Universidad Pasiva:</strong> Rara vez entra en el
+                                    capital, perdiendo interés en la valoración futura.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- UK Card -->
+                    <div
+                        class="bg-white p-8 rounded-2xl shadow-md relative overflow-hidden border-2 border-brand-accent">
+                        <div
+                            class="absolute top-0 right-0 bg-brand-accent text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
+                            MODELO BRITÁNICO</div>
+                        <div class="text-5xl mb-6 text-center">🤝✅</div>
+                        <h3 class="text-2xl font-bold text-brand-dark mb-4 text-center">La Claridad (Waving Rights)</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="mr-3 text-brand-success font-bold text-xl">✓</span>
+                                <span class="text-slate-600"><strong>Elección Clara:</strong> Eliges entre Royalty
+                                    personal o Equity (Acciones). Renuncias a derechos académicos.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="mr-3 text-brand-success font-bold text-xl">✓</span>
+                                <span class="text-slate-600"><strong>Socio Silencioso:</strong> La Universidad es
+                                    accionista. Si la empresa gana, la Universidad gana.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="mr-3 text-brand-success font-bold text-xl">✓</span>
+                                <span class="text-slate-600"><strong>Alineación Total:</strong> Inversores ven
+                                    compromiso total sin ataduras ocultas.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: HUMAN FACTOR -->
+        <section>
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-brand-dark mb-4">3. El Factor Humano: "CEO Designate"</h2>
+                <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+                    La tecnología necesita pilotos. La diferencia fundamental en la fase <em>Pre-Company Formation</em>
+                    es la disponibilidad de talento ejecutivo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <!-- Card 1 -->
+                <div class="bg-white border-l-8 border-gray-300 p-6 rounded-r-xl shadow-sm flex items-start">
+                    <div class="bg-gray-100 p-3 rounded-full mr-4 text-2xl">🧪</div>
+                    <div>
+                        <h4 class="font-bold text-lg text-brand-dark">España: "Solo Ciencia"</h4>
+                        <p class="text-slate-600 text-sm mt-1">Tenemos la ciencia y los inventores, pero faltan perfiles
+                            ejecutivos (CEOs) en etapas tempranas. El investigador acaba gestionando, a menudo sin
+                            experiencia.</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div
+                    class="bg-white border-l-8 border-brand-accent p-6 rounded-r-xl shadow-lg flex items-start transform md:scale-105 transition-transform">
+                    <div class="bg-blue-100 p-3 rounded-full mr-4 text-2xl">🚀</div>
+                    <div>
+                        <h4 class="font-bold text-lg text-brand-primary">UK: "CEO Designate"</h4>
+                        <p class="text-slate-600 text-sm mt-1">Ejecutivos experimentados se integran en el proyecto
+                            académico <strong>antes</strong> de fundar la empresa. Preparan el plan de negocio y la
+                            estrategia de salida.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: THE ENGINE -->
+        <section>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-1">
+                    <h2 class="text-3xl font-bold text-brand-dark mb-4">4. Equipos de Transferencia y Costes</h2>
+                    <p class="text-slate-600 mb-6">
+                        Existe una paradoja financiera. En Granada, los costes indirectos (Overheads) para contratar son
+                        bajos, pero el soporte es mínimo. En Edimburgo, los costes son altísimos, pero financian equipos
+                        de transferencia de élite ("Execution Hubs"). Cada facultad tiene un equipo de transferencia
+                        especializado
+                    </p>
+                    <div class="bg-brand-primary text-white p-6 rounded-xl shadow-lg">
+                        <h4 class="font-bold text-lg mb-2">El Dato Clave</h4>
+                        <p class="text-sm opacity-90 mb-4">Diferencia de Overheads (Costes Indirectos)</p>
+                        <div class="flex items-end justify-between">
+                            <div class="text-center">
+                                <span class="block text-3xl font-bold text-blue-300">10-20%</span>
+                                <span class="text-xs">España</span>
+                            </div>
+                            <div class="text-2xl font-bold text-white mb-1">&larr; VS &rarr;</div>
+                            <div class="text-center">
+                                <span class="block text-3xl font-bold text-brand-accent">80-120%</span>
+                                <span class="text-xs">UK</span>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-xs italic opacity-75 border-t border-blue-800 pt-2">
+                            Aún con costes 6x mayores, UK supera masivamente en licencias exitosas.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <div class="bg-white p-6 rounded-xl card-shadow h-full flex flex-col justify-center">
+                        <h3 class="text-xl font-bold mb-6 text-brand-dark ml-4">Comparativa: Coste vs. Capacidad de
+                            Ejecución</h3>
+                        <div class="chart-container" style="max-width: 100%; height: 400px;">
+                            <canvas id="chartOverheads"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSION / SUCCESS STORY -->
+        <footer
+            class="bg-brand-dark text-white rounded-2xl p-8 md:p-12 text-center shadow-2xl relative overflow-hidden">
+            <!-- Decorative circle -->
+            <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-brand-primary rounded-full opacity-20"></div>
+
+            <h2 class="text-2xl md:text-3xl font-bold mb-6 relative z-10">La Prueba del Éxito: El Modelo Funciona</h2>
+            <div class="max-w-3xl mx-auto bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                <p class="text-lg md:text-xl font-light mb-4">
+                    "La licencia más grande hecha por la Universidad de Edimburgo es relativa a una invención de Asier
+                    Unciti-Broceta, doctor por la Universidad de Granada."
+                </p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 mt-6">
+                    <div class="text-left">
+                        <span class="block text-xs uppercase tracking-widest text-brand-accent">Compañía</span>
+                        <span class="font-bold text-xl">Nuvectis Pharma ($NVCT)</span>
+                    </div>
+                    <div class="hidden md:block h-8 w-px bg-white/30"></div>
+                    <div class="text-left">
+                        <span class="block text-xs uppercase tracking-widest text-brand-accent">Estado</span>
+                        <span class="font-bold text-xl text-green-400">Fase Clínica II</span>
+                    </div>
+                    <div class="hidden md:block h-8 w-px bg-white/30"></div>
+                    <div class="text-left">
+                        <span class="block text-xs uppercase tracking-widest text-brand-accent">Lección</span>
+                        <span class="font-bold text-xl">Transferencia Profesional</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- CHART.JS LOGIC -->
+    <script>
+        // --- UTILITY: Label Wrapping Function (16 char limit) ---
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= 16) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- GLOBAL TOOLTIP CONFIGURATION ---
+        const globalTooltipConfig = {
+            callbacks: {
+                title: function (tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: SPAIN EQUITY (Pie) ---
+        const ctxSpain = document.getElementById('chartSpainEquity').getContext('2d');
+        new Chart(ctxSpain, {
+            type: 'doughnut',
+            data: {
+                labels: ['Investigador Fundador', 'Socios Externos Obligatorios'].map(wrapLabel),
+                datasets: [{
+                    data: [10, 90],
+                    backgroundColor: ['#ef4444', '#e2e8f0'], // Red for limited founder, Gray for others
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: globalTooltipConfig,
+                    title: {
+                        display: true,
+                        text: 'Dilución Temprana (España)',
+                        font: { size: 16 }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 2: UK EQUITY (Pie) ---
+        const ctxUK = document.getElementById('chartUKEquity').getContext('2d');
+        new Chart(ctxUK, {
+            type: 'doughnut',
+            data: {
+                labels: ['Investigador Fundador', 'Universidad (Equity)', 'Inversores Iniciales'].map(wrapLabel),
+                datasets: [{
+                    data: [60, 30, 10], // Conceptual split based on "No Limit" + Univ participation
+                    backgroundColor: ['#3b82f6', '#1e3a8a', '#93c5fd'], // Blue shades
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: globalTooltipConfig,
+                    title: {
+                        display: true,
+                        text: 'Control Equilibrado (UK)',
+                        font: { size: 16 }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 3: OVERHEADS VS CAPACITY (Bar) ---
+        // Data Interpretation:
+        // Granada: 15% Overheads (Low Cost), Low Capacity/Team Size
+        // Edinburgh: 100% Overheads (High Cost), High Capacity/Team Size
+        const ctxOverheads = document.getElementById('chartOverheads').getContext('2d');
+        new Chart(ctxOverheads, {
+            type: 'bar',
+            data: {
+                labels: ['Granada (ES)', 'Edinburgh (UK)'],
+                datasets: [
+                    {
+                        label: wrapLabel('Coste Indirecto (Overheads %)'),
+                        data: [15, 120], // 15% vs 120%
+                        backgroundColor: '#94a3b8', // Gray for Cost
+                        borderRadius: 4
+                    },
+                    {
+                        label: wrapLabel('Tamaño del Equipo Transferencia (Score Relativo)'),
+                        data: [20, 95], // Low capability vs High capability
+                        backgroundColor: '#3b82f6', // Brand Blue for Value
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#f1f5f9' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: globalTooltipConfig
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
